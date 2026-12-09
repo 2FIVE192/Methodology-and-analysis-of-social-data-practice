@@ -10,7 +10,7 @@
 с самим собой.
 
 Запуск:
-    python generate_data.py [--people 40] [--seed 42]
+    python generate_data.py [--people 300] [--seed 42]
 """
 
 import argparse
@@ -23,16 +23,19 @@ DATA_DIR = Path(__file__).resolve().parent / "data"
 MALE_FIRST_NAMES = [
     "Александр", "Дмитрий", "Максим", "Сергей", "Андрей", "Алексей",
     "Иван", "Михаил", "Никита", "Егор", "Павел", "Артём",
+    "Кирилл", "Роман", "Владимир", "Денис", "Илья", "Тимофей",
 ]
 FEMALE_FIRST_NAMES = [
     "Анна", "Мария", "Елена", "Ольга", "Наталья", "Екатерина",
     "Татьяна", "Ирина", "Дарья", "Полина", "Ксения", "Алина",
+    "Виктория", "Софья", "Юлия", "Вероника", "Марина", "Светлана",
 ]
 # Мужская форма фамилии; женская получается добавлением «а».
 SURNAMES = [
     "Иванов", "Смирнов", "Кузнецов", "Попов", "Васильев", "Петров",
     "Соколов", "Михайлов", "Новиков", "Фёдоров", "Морозов", "Волков",
-    "Лебедев", "Козлов", "Егоров", "Павлов",
+    "Лебедев", "Козлов", "Егоров", "Павлов", "Семёнов", "Голубев",
+    "Виноградов", "Богданов", "Воробьёв", "Орлов", "Никитин", "Захаров",
 ]
 INTERESTS = [
     "музыка", "кино", "спорт", "путешествия", "программирование",
@@ -83,8 +86,8 @@ def generate_friendships(rng, people, avg_degree):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--people", type=int, default=40, help="число пользователей")
-    parser.add_argument("--avg-degree", type=int, default=5, help="среднее число друзей")
+    parser.add_argument("--people", type=int, default=300, help="число пользователей")
+    parser.add_argument("--avg-degree", type=int, default=8, help="среднее число друзей")
     parser.add_argument("--seed", type=int, default=42, help="seed генератора")
     args = parser.parse_args()
 

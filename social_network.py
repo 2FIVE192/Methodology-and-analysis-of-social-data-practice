@@ -6,7 +6,7 @@
     python social_network.py mutual 1 2               общие друзья пользователей 1 и 2
     python social_network.py fof 1                    пользователи на расстоянии 2
     python social_network.py recommend 1 [--limit 5]  рекомендации новых друзей
-    python social_network.py demo [--id 1 --other 2]  загрузка + все запросы
+    python social_network.py demo [--id 24 --other 192] загрузка + все запросы
 
 Параметры подключения берутся из переменных окружения:
     NEO4J_URI       (по умолчанию bolt://localhost:7687)
@@ -299,8 +299,8 @@ def build_parser():
     p.add_argument("--limit", type=positive_int, default=None, help="максимум рекомендаций")
 
     p = sub.add_parser("demo", help="загрузка (дважды) и все запросы")
-    p.add_argument("--id", type=int, default=1, help="исходный пользователь")
-    p.add_argument("--other", type=int, default=2, help="второй пользователь для общих друзей")
+    p.add_argument("--id", type=int, default=24, help="исходный пользователь")
+    p.add_argument("--other", type=int, default=192, help="второй пользователь для общих друзей")
     p.add_argument("--limit", type=positive_int, default=5, help="максимум рекомендаций")
     return parser
 

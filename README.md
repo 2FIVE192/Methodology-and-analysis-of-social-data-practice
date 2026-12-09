@@ -9,8 +9,8 @@ Python-приложение создаёт в Neo4j небольшую соци�
 | Файл | Назначение |
 |---|---|
 | `generate_data.py` | генерирует `data/people.csv` и `data/friendships.csv` (seed 42, результат воспроизводим) |
-| `data/people.csv` | 40 пользователей: `id`, `name`, `interests` (через `;`) |
-| `data/friendships.csv` | пары дружбы; специально содержит встречные дубликаты, повторы и петли |
+| `data/people.csv` | 300 пользователей: `id`, `name`, `interests` (через `;`) |
+| `data/friendships.csv` | 1210 строк дружбы (1200 уникальных пар, в среднем 8 друзей); специально содержит встречные дубликаты, повторы и петли |
 | `social_network.py` | загрузка в Neo4j и все запросы (CLI) |
 
 ## Модель данных
@@ -32,7 +32,7 @@ pip install -r requirements.txt
 ```
 
 ```bash
-python social_network.py demo --id 1 --other 2 --limit 5
+python social_network.py demo --id 24 --other 192 --limit 5
 ```
 
 Подключение задаётся переменными `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD`
@@ -42,11 +42,11 @@ python social_network.py demo --id 1 --other 2 --limit 5
 
 ```text
 python social_network.py load                     # загрузка + количества в базе
-python social_network.py friends 1                # друзья пользователя
-python social_network.py mutual 1 2               # общие друзья
-python social_network.py fof 1                    # на расстоянии двух связей
-python social_network.py recommend 1 --limit 5    # рекомендации
-python generate_data.py --people 40 --seed 42     # пересоздать данные
+python social_network.py friends 24               # друзья пользователя
+python social_network.py mutual 24 192            # общие друзья
+python social_network.py fof 24                   # на расстоянии двух связей
+python social_network.py recommend 24 --limit 5   # рекомендации
+python generate_data.py --people 300 --avg-degree 8 --seed 42  # пересоздать данные
 ```
 
 ## Как выполнены требования к загрузке
@@ -69,9 +69,10 @@ python generate_data.py --people 40 --seed 42     # пересоздать да�
 ## Пример вывода
 
 ```text
-Количества после повторной загрузки не изменились: (40, 100) -> (40, 100)
+Количества после повторной загрузки не изменились: (300, 1200) -> (300, 1200)
 
-Рекомендации друзей для Андрей Попов (id=1) (не более 5):
-   21  Артём Петров              общих друзей: 2  — через: Дмитрий Попов, Мария Морозова
-   23  Дарья Петрова             общих друзей: 2  — через: Дмитрий Попов, Екатерина Петрова
+Рекомендации друзей для Марина Петрова (id=24) (не более 5):
+  192  Никита Морозов            общих друзей: 4  — через: Владимир Кузнецов, Елена Михайлова, Елена Фёдорова, Наталья Захарова
+   56  Дарья Васильева           общих друзей: 3  — через: Артём Иванов, Елена Фёдорова, Татьяна Лебедева
+  127  Алексей Васильев          общих друзей: 2  — через: Елена Михайлова, Елена Фёдорова
 ```
